@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { brand } from "@/lib/config";
-
+import Image from "next/image";
 const links = [
   { href: "#collections", label: "Collections" },
   { href: "#studio", label: "Design studio" },
@@ -9,13 +9,7 @@ const links = [
   { href: "#visit", label: "Visit" },
 ];
 
-function Mark() {
-  return (
-    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M16 29V15" /><path d="M16 21c-5 0-8-3-8-8 5 0 8 3 8 8z" /><path d="M16 16c0-5 3-8 8-8 0 5-3 8-8 8z" />
-    </svg>
-  );
-}
+
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -31,10 +25,19 @@ export default function Navbar() {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "bg-cream/90 backdrop-blur border-b border-sand" : "bg-transparent"}`}>
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#top" className="flex items-center gap-3 text-forest">
-          <Mark />
-          <span className="font-serif text-2xl font-semibold tracking-[0.18em]">{brand.name}</span>
-        </a>
+       <a href="#top" className="flex items-center gap-3 text-forest">
+      <Image
+        src="/logo.png"
+        alt={`${brand.name} logo`}
+        width={50}
+        height={50}
+        className="h-10 w-10 object-contain"
+        priority
+      />
+  <span className="font-serif text-2xl font-semibold tracking-[0.18em]">
+    {brand.name}
+  </span>
+</a>
         <ul className="hidden items-center gap-8 text-[15px] font-medium md:flex">
           {links.map((l) => (
             <li key={l.href}><a href={l.href} className="transition-colors hover:text-brass-text">{l.label}</a></li>

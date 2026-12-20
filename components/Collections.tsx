@@ -1,64 +1,149 @@
+
 "use client";
+
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 
 const items = [
-  { title: "Home furniture", text: "Sofas, beds, dining sets and storage in finishes that suit your home.", detail: "Living · Bedroom · Dining", tone: "#E4DACB" },
-  { title: "Office furniture", text: "Workstations, cabins and seating that keep a team comfortable and focused.", detail: "Desks · Chairs · Cabins", tone: "#D9CFBF" },
-  { title: "Modular kitchens", text: "Planned around how you cook, with smart storage and clean lines.", detail: "L-shape · Straight · Parallel", tone: "#E4DACB" },
-  { title: "Wardrobes", text: "Sliding and hinged wardrobes built to the inch for your bedroom.", detail: "Sliding · Hinged · Walk-in", tone: "#D9CFBF" },
+  {
+    title: "Home furniture",
+    text: "Sofas, beds, dining sets and storage in finishes that suit your home.",
+    detail: "Living · Bedroom · Dining",
+    image: "/furniture.png",
+  },
+  {
+    title: "Office furniture",
+    text: "Workstations, cabins and seating that keep a team comfortable and focused.",
+    detail: "Desks · Chairs · Cabins",
+    image: "/office.png",
+  },
+  {
+    title: "Modular kitchens",
+    text: "Planned around how you cook, with smart storage and clean lines.",
+    detail: "L-shape · Straight · Parallel",
+    image: "/kitchen.png",
+  },
+  {
+    title: "Wardrobes",
+    text: "Sliding and hinged wardrobes built to the inch for your bedroom.",
+    detail: "Sliding · Hinged · Walk-in",
+    image: "/wardrobe.png",
+  },
 ];
-
-function Icon({ i }: { i: number }) {
-  const common = { fill: "none", stroke: "#1F3A2E", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  return (
-    <svg viewBox="0 0 120 120" className="h-28 w-28" aria-hidden="true">
-      {i === 0 && (<g {...common}><rect x="14" y="52" width="92" height="36" rx="10" /><rect x="22" y="38" width="76" height="24" rx="8" /><path d="M26 88v10M94 88v10" /></g>)}
-      {i === 1 && (<g {...common}><rect x="12" y="44" width="96" height="10" rx="2" /><path d="M24 54v42M96 54v42" /><rect x="40" y="54" width="40" height="26" rx="2" /><path d="M50 22h20l4 14H46z" /></g>)}
-      {i === 2 && (<g {...common}><rect x="12" y="20" width="96" height="26" rx="2" /><rect x="12" y="66" width="96" height="34" rx="2" /><path d="M12 58h96M40 20v26M72 20v26M40 66v34M72 66v34" /></g>)}
-      {i === 3 && (<g {...common}><rect x="22" y="14" width="76" height="92" rx="2" /><path d="M60 14v92M52 60v8M68 60v8" /></g>)}
-    </svg>
-  );
-}
 
 export default function Collections() {
   const [active, setActive] = useState<number | null>(null);
+
   return (
-    <section id="collections" className="mx-auto max-w-6xl px-6 pb-12 pt-28">
-      <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
-        <div className="max-w-xl">
-          <span className="text-[13px] font-semibold uppercase tracking-[0.22em] text-brass-text">Collections</span>
-          <h2 className="mt-3 font-serif text-5xl font-medium leading-[1.05] text-forest">Furniture for every room you live and work in</h2>
+    <section
+      id="collections"
+      className="mx-auto max-w-7xl px-6 pb-20 pt-28 lg:px-10"
+    >
+      {/* Section heading */}
+      <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-2xl">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-brass-text">
+            Explore our collections
+          </span>
+
+          <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.1] tracking-tight text-forest sm:text-5xl lg:text-6xl">
+            Thoughtful furniture.
+            <br />
+            <span className="italic text-brass-text">
+              Beautifully lived in.
+            </span>
+          </h2>
+
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-muted">
+            Discover thoughtfully crafted furniture and interior solutions
+            designed to bring comfort, functionality and character to every space.
+          </p>
         </div>
-        <a href="#enquire" className="border-b border-forest pb-1 font-semibold text-forest">Ask for the full catalogue</a>
+
+        <a
+          href="#enquire"
+          className="group inline-flex items-center gap-3 border-b border-forest pb-2 text-sm font-semibold text-forest transition-colors hover:border-brass hover:text-brass-text"
+        >
+          Request full catalogue
+          <span className="transition-transform group-hover:translate-x-1">
+            →
+          </span>
+        </a>
       </Reveal>
-      <div className="flex flex-wrap gap-6">
+
+      {/* Collection cards */}
+      <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((it, i) => (
-          <Reveal key={it.title} delay={i * 0.08} className="min-w-[240px] flex-1 basis-[250px]">
-            <motion.button
-              type="button"
+          <Reveal key={it.title} delay={i * 0.08}>
+            <motion.article
               onHoverStart={() => setActive(i)}
               onHoverEnd={() => setActive(null)}
-              onFocus={() => setActive(i)}
-              onBlur={() => setActive(null)}
-              whileHover={{ y: -6 }}
-              className="group flex h-full w-full flex-col gap-5 text-left"
+              className="group"
             >
-              <span
-                className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden"
-                style={{ background: it.tone }}
-              >
-                <motion.span animate={{ scale: active === i ? 1.12 : 1, rotate: active === i ? -3 : 0 }} transition={{ type: "spring", stiffness: 200, damping: 16 }}>
-                  <Icon i={i} />
-                </motion.span>
-                <span className="absolute inset-x-0 bottom-0 bg-forest px-5 py-3 text-sm font-medium text-cream transition-transform duration-300" style={{ transform: active === i ? "translateY(0)" : "translateY(100%)" }}>
-                  {it.detail}
+              {/* Image container */}
+              <div className="relative aspect-[3/4] overflow-hidden bg-[#e8dfd1]">
+                <Image
+                  src={it.image}
+                  alt={it.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                />
+
+                {/* Image overlay */}
+                <div
+                  className={`absolute inset-0 bg-gradient-to-t from-forest/75 via-transparent to-transparent transition-opacity duration-500 ${
+                    active === i ? "opacity-100" : "opacity-60"
+                  }`}
+                />
+
+                {/* Bottom detail */}
+                <div
+                  className={`absolute inset-x-0 bottom-0 p-5 transition-all duration-500 ${
+                    active === i
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-3 opacity-0"
+                  }`}
+                >
+                  <span className="text-xs font-medium tracking-wide text-cream">
+                    {it.detail}
+                  </span>
+                </div>
+
+                {/* Number */}
+                <span className="absolute right-5 top-5 font-serif text-sm italic text-white/90">
+                  0{i + 1}
                 </span>
-              </span>
-              <span className="font-serif text-3xl font-semibold text-forest">{it.title}</span>
-              <span className="text-[15px] leading-relaxed text-muted">{it.text}</span>
-            </motion.button>
+              </div>
+
+              {/* Card content */}
+              <div className="pt-6">
+                <div className="mb-3 flex items-center gap-3">
+                  <span className="h-px w-6 bg-brass transition-all duration-300 group-hover:w-12" />
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brass-text">
+                    Collection
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-2xl font-medium text-forest transition-colors group-hover:text-brass-text">
+                  {it.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-[1.8] text-muted">
+                  {it.text}
+                </p>
+
+                <a
+                  href="#enquire"
+                  className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-forest transition-colors hover:text-brass-text"
+                >
+                  Enquire now
+                  <span>↗</span>
+                </a>
+              </div>
+            </motion.article>
           </Reveal>
         ))}
       </div>
